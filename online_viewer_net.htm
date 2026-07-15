@@ -1,0 +1,1010 @@
+'
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PCB Design Engineer | Portfolio</title>
+    <style>
+        :root {
+            --navy-950: #071427;
+            --navy-900: #0a1c33;
+            --navy-800: #0f2743;
+            --blue-600: #2f6fed;
+            --blue-500: #3b82f6;
+            --blue-100: #e8f0fe;
+            --slate-700: #334155;
+            --slate-500: #64748b;
+            --slate-300: #cbd5e1;
+            --bg-soft: #f4f7fb;
+            --white: #ffffff;
+            --success: #16a34a;
+            --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+            --font-body: 'Inter', 'Segoe UI', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: var(--font-body);
+            color: var(--slate-700);
+            background: var(--bg-soft);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-display);
+            color: var(--blue-600);
+            margin: 0;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        /* ---------- NAV ---------- */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: var(--navy-950);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 40px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: .3px;
+        }
+
+        .brand .hex {
+            width: 34px;
+            height: 34px;
+            border: 2px solid var(--blue-500);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--blue-500);
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .navlinks a {
+            color: #c9d6e8;
+            font-size: 14.5px;
+            font-weight: 500;
+            transition: color .15s;
+        }
+
+        .navlinks a:hover,
+        .navlinks a.active {
+            color: var(--blue-500);
+        }
+
+        /* ---------- HERO ---------- */
+        .hero {
+            position: relative;
+            background: linear-gradient(120deg, var(--navy-950) 45%, var(--navy-900) 100%);
+            color: #fff;
+            padding: 70px 40px 90px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .hero-copy .eyebrow {
+            color: var(--blue-500);
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: .5px;
+        }
+
+        .hero-copy h1 {
+            font-size: 44px;
+            line-height: 1.15;
+            margin: 6px 0 18px;
+        }
+
+        .hero-copy h1 span {
+            color: var(--blue-500);
+        }
+
+        .hero-copy p {
+            font-size: 16px;
+            color: #b9c6db;
+            max-width: 480px;
+            line-height: 1.6;
+            margin-bottom: 26px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+        }
+
+        .btn {
+            padding: 12px 22px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14.5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid transparent;
+            transition: .15s;
+        }
+
+        .btn-primary {
+            background: var(--blue-600);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #255fd6;
+        }
+
+        .btn-outline {
+            border-color: #3a4c66;
+            color: #fff;
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--blue-500);
+            color: var(--blue-500);
+        }
+
+        .hero-art {
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .6);
+            border: 1px solid #1c2c45;
+        }
+
+        .hero-art img {
+            width: 100%;
+            height: 340px;
+            object-fit: cover;
+        }
+
+        /* ---------- SECTION WRAP ---------- */
+        .section {
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 64px 40px;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 26px;
+        }
+
+        .section-head .icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            background: var(--blue-100);
+            color: var(--blue-600);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+        }
+
+        .section-head h2 {
+            font-size: 14px;
+            letter-spacing: 1.5px;
+            color: var(--navy-900);
+            text-transform: uppercase;
+        }
+
+        /* ---------- ABOUT + SKILLS ---------- */
+        .about-skills {
+            display: grid;
+            grid-template-columns: .9fr 1.3fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .about-skills p {
+            line-height: 1.7;
+            font-size: 15px;
+            color: var(--slate-700);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-top: 26px;
+        }
+
+        .stat {
+            background: #fff;
+            border: 1px solid #e6ecf3;
+            border-radius: 12px;
+            padding: 18px 8px;
+            text-align: center;
+        }
+
+        .stat .num {
+            font-family: var(--font-display);
+            font-size: 22px;
+            color: var(--blue-600);
+            font-weight: 700;
+        }
+
+        .stat .lbl {
+            font-size: 11.5px;
+            color: var(--slate-500);
+            margin-top: 2px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+        }
+
+        .skill-col h4 {
+            font-size: 12px;
+            letter-spacing: .8px;
+            color: var(--blue-600);
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+
+        .skill-item {
+            background: #fff;
+            border: 1px solid #e6ecf3;
+            border-radius: 9px;
+            padding: 9px 12px;
+            font-size: 13.5px;
+            margin-bottom: 8px;
+            color: var(--slate-700);
+        }
+
+        /* ---------- PROJECTS ---------- */
+        .project-row {
+            display: grid;
+            grid-template-columns: 110px 1.6fr 1fr auto;
+            gap: 22px;
+            align-items: center;
+            background: #fff;
+            border: 1px solid #e6ecf3;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 14px;
+            transition: box-shadow .15s, transform .15s;
+        }
+
+        .project-row:hover {
+            box-shadow: 0 8px 24px -8px rgba(15, 39, 67, .15);
+            transform: translateY(-1px);
+        }
+
+        .project-thumb {
+            width: 110px;
+            height: 78px;
+            border-radius: 8px;
+            overflow: hidden;
+            background: #0f2743;
+        }
+
+        .project-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info h3 {
+            font-size: 16.5px;
+            margin-bottom: 5px;
+        }
+
+        .project-info p {
+            font-size: 13.5px;
+            color: var(--slate-500);
+            line-height: 1.55;
+            margin: 0;
+        }
+
+        .project-meta {
+            font-size: 13px;
+            color: var(--slate-500);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .project-meta span {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .view-btn {
+            border: 1px solid var(--blue-500);
+            color: var(--blue-600);
+            background: #fff;
+            padding: 9px 16px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 13.5px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: .15s;
+        }
+
+        .view-btn:hover {
+            background: var(--blue-600);
+            color: #fff;
+        }
+
+        /* ---------- EXPERTISE STRIP ---------- */
+        .expertise {
+            background: var(--blue-100);
+            padding: 44px 40px;
+        }
+
+        .expertise .section {
+            padding: 0;
+            max-width: 1180px;
+        }
+
+        .expertise-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 18px;
+            margin-top: 24px;
+            text-align: center;
+        }
+
+        .expertise-grid div {
+            font-size: 12.5px;
+            color: var(--navy-900);
+            font-weight: 600;
+        }
+
+        .expertise-grid .ico {
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background: var(--navy-950);
+            color: #c9d6e8;
+            padding: 50px 40px 22px;
+        }
+
+        .footer-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 1fr;
+            gap: 40px;
+        }
+
+        footer h4 {
+            color: #fff;
+            font-size: 14px;
+            letter-spacing: .5px;
+            margin-bottom: 14px;
+        }
+
+        footer p,
+        footer a {
+            color: #a9b8cf;
+            font-size: 13.5px;
+            line-height: 1.7;
+        }
+
+        footer a {
+            display: block;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            font-size: 12.5px;
+            color: #5c6f8a;
+            margin-top: 36px;
+            border-top: 1px solid #1c2c45;
+            padding-top: 18px;
+        }
+
+        /* ---------- DETAIL VIEW ---------- */
+        #detailView {
+            display: none;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 50px 40px 90px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--blue-600);
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-bottom: 26px;
+        }
+
+        .detail-hero-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 14px;
+            margin-bottom: 28px;
+        }
+
+        .detail-title {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .detail-tags {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 14px 0 24px;
+        }
+
+        .tag {
+            background: var(--blue-100);
+            color: var(--blue-600);
+            font-size: 12.5px;
+            font-weight: 600;
+            padding: 6px 12px;
+            border-radius: 20px;
+        }
+
+        .detail-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-top: 10px;
+        }
+
+        .detail-grid h3 {
+            font-size: 15px;
+            margin-bottom: 12px;
+            color: var(--navy-900);
+        }
+
+        .detail-grid ul {
+            padding-left: 18px;
+            line-height: 1.8;
+            font-size: 14.5px;
+            color: var(--slate-700);
+        }
+
+        .detail-grid p {
+            line-height: 1.75;
+            font-size: 15px;
+            color: var(--slate-700);
+        }
+
+        .spec-box {
+            background: #fff;
+            border: 1px solid #e6ecf3;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+        .spec-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 9px 0;
+            border-bottom: 1px solid #eef2f7;
+            font-size: 13.5px;
+        }
+
+        .spec-row:last-child {
+            border-bottom: none;
+        }
+
+        .spec-row .k {
+            color: var(--slate-500);
+        }
+
+        .spec-row .v {
+            color: var(--navy-900);
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .nda-note {
+            margin-top: 26px;
+            background: #fff7ed;
+            border: 1px solid #fde7c7;
+            color: #92610f;
+            font-size: 13px;
+            padding: 14px 16px;
+            border-radius: 10px;
+        }
+
+        @media(max-width:880px) {
+            .hero {
+                grid-template-columns: 1fr;
+            }
+
+            .about-skills {
+                grid-template-columns: 1fr;
+            }
+
+            .skills-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .project-row {
+                grid-template-columns: 1fr;
+                text-align: left;
+            }
+
+            .project-thumb {
+                width: 100%;
+                height: 140px;
+            }
+
+            .expertise-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .detail-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .navlinks {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        </div>
+    </nav>
+
+    <!-- ================= MAIN / HOME VIEW ================= -->
+    <div id="homeView">
+
+        <section class="hero" id="home">
+            <div class="hero-copy">
+                <div class="eyebrow">Hi, I'm Jolibeth Stephanie Arellano</div>
+                <h1>PCB Design Engineer<br><span>Turning circuits into products</span></h1>
+                <p>Designing reliable, high-performance PCB solutions for Automotive, Industrial Automation, IoT and Power Electronics applications.</p>
+                <div class="hero-actions">
+                </div>
+            </div>
+            <div class="hero-art">
+                <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80" alt="PCB close-up">
+            </div>
+        </section>
+
+        <section class="section about-skills" id="about-anchor">
+            <div>
+                <div class="section-head">
+                    <div class="icon">&#128100;</div>
+                    <h2>About Me</h2>
+                </div>
+                <p id="about">I am an Electronics Engineer with strong expertise in PCB design, layout, and hardware development. I specialize in creating robust, manufacturable, and cost-effective designs while ensuring high performance, signal integrity, and reliability. Most of my commercial projects are under NDA — this portfolio showcases selected public projects and case studies.</p>
+                <div class="stats">
+                    <div class="stat">
+                        <div class="num">5+</div>
+                        <div class="lbl">Years Experience</div>
+                    </div>
+                    <div class="stat">
+                        <div class="num">25+</div>
+                        <div class="lbl">Projects Completed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="num">10+</div>
+                        <div class="lbl">Products Deployed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="num">100%</div>
+                        <div class="lbl">Commitment</div>
+                    </div>
+                </div>
+            </div>
+            <div id="skills">
+                <div class="section-head">
+                    <div class="icon">&#9881;</div>
+                    <h2>Skills</h2>
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-col">
+                        <h4>PCB Design</h4>
+                        <div class="skill-item">Cadence Allegro</div>
+                        <div class="skill-item">Eagle CAD</div>
+                        <div class="skill-item">KiCad</div>
+                        <div class="skill-item">Proteus</div>
+                        <div class="skill-item">Altium (Basic)</div>
+                    </div>
+                    <div class="skill-col">
+                        <h4>Analysis &amp; Simulation</h4>
+                        <div class="skill-item">Cadence Clarity 3D</div>
+                        <div class="skill-item">Virtual RF (VRF)</div>
+                        <div class="skill-item">Signal Integrity</div>
+                        <div class="skill-item">Power Integrity</div>
+                        <div class="skill-item">Thermal Analysis</div>
+                    </div>
+                    <div class="skill-col">
+                        <h4>Engineering</h4>
+                        <div class="skill-item">Schematic Capture</div>
+                        <div class="skill-item">PCB Layout Design</div>
+                        <div class="skill-item">DFM / DFA</div>
+                        <div class="skill-item">EMI / EMC</div>
+                        <div class="skill-item">Gerber / BOM</div>
+                    </div>
+                    <div class="skill-col">
+                        <h4>Domains</h4>
+                        <div class="skill-item">Automotive</div>
+                        <div class="skill-item">Industrial Automation</div>
+                        <div class="skill-item">IoT / Wireless</div>
+                        <div class="skill-item">Power Electronics</div>
+                        <div class="skill-item">Consumer Electronics</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" id="projects">
+            <div class="section-head">
+                <div class="icon">&#128193;</div>
+                <h2>Projects</h2>
+            </div>
+            <div id="projectList"></div>
+        </section>
+
+        <section class="expertise" id="expertise">
+            <div class="section">
+                <div class="section-head">
+                    <div class="icon">&#9881;</div>
+                    <h2>Engineering Expertise</h2>
+                </div>
+                <div class="expertise-grid">
+                    <div>
+                        <div class="ico">&#128295;</div>PCB Layout Design
+                    </div>
+                    <div>
+                        <div class="ico">&#128204;</div>Schematic Capture
+                    </div>
+                    <div>
+                        <div class="ico">&#128225;</div>Signal Integrity &amp; Power Integrity
+                    </div>
+                    <div>
+                        <div class="ico">&#127777;</div>Thermal Management
+                    </div>
+                    <div>
+                        <div class="ico">&#9881;</div>DFM / Manufacturability
+                    </div>
+                    <div>
+                        <div class="ico">&#128295;</div>Testing &amp; Validation
+                    </div>
+                    <div>
+                        <div class="ico">&#128196;</div>Documentation &amp; BOM Management
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer id="contact">
+            <div class="footer-grid">
+                <div>
+
+                    <h4>NDA Notice</h4>
+                    <p>Due to non-disclosure agreements, certain project details and images are confidential. The information here represents my work experience and capabilities without violating any agreements.</p>
+                </div>
+            </div>
+            <div class="footer-bottom">© 2026 PCB Design Engineer. All rights reserved.</div>
+        </footer>
+    </div>
+
+    <!-- ================= PROJECT DETAIL VIEW ================= -->
+    <div id="detailView">
+        <div class="back-link" onclick="showHome()">&#8592; Back to Projects</div>
+        <img class="detail-hero-img" id="d-img" src="" alt="">
+        <h2 class="detail-title" id="d-title"></h2>
+        <div class="detail-tags" id="d-tags"></div>
+        <div class="detail-grid">
+            <div>
+                <h3>Overview</h3>
+                <p id="d-overview"></p>
+                <h3 style="margin-top:24px;">Key Contributions</h3>
+                <ul id="d-contrib"></ul>
+                <div class="nda-note">&#128274; Some schematic-level details, vendor part numbers, and full design files are withheld in accordance with an NDA. Summary content shown here reflects work scope and outcomes only.</div>
+            </div>
+            <div class="spec-box" id="d-specs"></div>
+        </div>
+    </div>
+
+    <script>
+        const projects = [{
+                id: 'led-driver',
+                title: 'LED Driver Board for Kyocera Display',
+                thumb: 'https://www.artisantg.com/itemimages/Kyocera_Display_KCS057QV1AJ_A32_View1_2021511135557.jpg',
+                summary: 'Designed LED driver board to power the backlight of a Kyocera display used in legacy oscilloscopes. Optimized for thermal performance and compact form factor.',
+                date: 'Feb – Mar 2024',
+                tool: 'Eagle CAD',
+                layers: '2-Layer PCB',
+                overview: 'Legacy test-and-measurement equipment often relies on discontinued display backlights. This project replaced an obsolete CCFL driver with a modern constant-current LED driver, matched to the exact mechanical footprint of the original Kyocera display module so it could be retrofitted without altering the enclosure.',
+                contrib: [
+                    'Reverse-engineered the original backlight interface and mechanical keep-out zones from the legacy oscilloscope',
+                    'Selected a constant-current LED driver IC and designed the compensation network for flicker-free dimming',
+                    'Placed thermal relief and copper pours to keep driver IC junction temperature within safe limits in a compact 2-layer stack-up',
+                    'Generated Gerbers, BOM, and assembly drawings for a small-batch pilot run'
+                ],
+                specs: {
+                    'Layers': '2-Layer',
+                    'Tool': 'Eagle CAD',
+                    'Input': '12V DC',
+                    'Output': 'Constant current LED string',
+                    'Form Factor': 'Drop-in replacement',
+                    'Status': 'Deployed'
+                }
+            },
+            {
+                id: 'seam-detector',
+                title: 'Missing Side Seam Lacquer Detector',
+                thumb: 'https://www.innosen.com/wp-content/uploads/2023/04/Comparision-of-lacquered-side-seam-980x691.jpg',
+                summary: 'Industrial optical inspection system to detect missing lacquer on welded can seams. Sends real-time reject signal to production line to ensure quality and reduce downtime.',
+                date: 'Jun – Aug 2023',
+                tool: 'Proteus',
+                layers: '2-Layer PCB',
+                overview: 'Beverage can manufacturers apply a protective lacquer over the welded side seam to prevent corrosion. This inline inspection unit uses UV-responsive optics and a compact embedded controller board to flag cans where the lacquer coating is missing or incomplete, triggering an automatic reject before packaging.',
+                contrib: [
+                    'Designed the sensor interface and analog front-end for a UV-fluorescence detection module',
+                    'Improved BOM by correcting obsolete components',
+                    'Improved power supply layout and optimized board size for miniature casing',
+                    'Worked with production engineers to integrate the unit into an existing can-line without slowing throughput'
+                ],
+                specs: {
+                    'Layers': '2-Layer',
+                    'Tool': 'Proteus',
+                    'Line Speed': 'High-throughput can line',
+                    'Output': 'Real-time reject signal',
+                    'Status': 'In production'
+                }
+            },
+            {
+                id: 'label-detector',
+                title: 'Inverted Can Label Detector',
+                thumb: 'https://tse1.mm.bing.net/th/id/OIP.wytHUp2VJjkVst24jb37fgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3',
+                summary: 'Detects inverted or inside-out can bodies by analyzing printed decoration. Prevents incorrect welding and coating issues in can manufacturing lines.',
+                date: 'Aug – Nov 2023',
+                tool: 'Proteus',
+                layers: '4-Layer PCB',
+                overview: 'Can bodies fed onto the manufacturing line in an inverted orientation can cause downstream welding and coating defects. This vision-assisted controller board reads printed decoration cues to determine can orientation and stops or diverts misoriented bodies before they reach the welder.',
+                contrib: [
+                    'Designed the controller PCB interfacing with a line-scan sensor and PLC reject actuator',
+                    'Developed the signal-conditioning circuit for consistent detection across varying can decoration prints',
+                    'Improved BOM by correcting obsolete components',
+                    'Supported on-site commissioning and line-speed tuning'
+                ],
+                specs: {
+                    'Layers': '4-Layer',
+                    'Tool': 'Proteus',
+                    'Interface': 'PLC reject actuator',
+                    'Detection Basis': 'Printed decoration analysis',
+                    'Status': 'Deployed'
+                }
+            },
+            {
+                id: 'dcdc-converter',
+                title: '1CH DCDC Converter',
+                thumb: 'https://topelectronics.gr/images/thumbnails/600/600/detailed/15/925235370_max.jpg.jpg',
+                summary: 'Developed evaluation board and performed parasitic extraction using Virtual RF simulation to validate design for automotive power supplies.',
+                date: 'Jun – Aug 2024',
+                tool: 'Cadence Allegro, Clarity 3D',
+                layers: '4-Layer PCB',
+                overview: 'Automotive power-supply designs must tolerate tight EMI budgets and parasitic-sensitive switching behavior. This single-channel DC-DC converter evaluation board was built to validate a new automotive-grade regulator, with parasitic extraction used to confirm the layout would meet conducted-emissions targets before committing to production tooling.',
+                contrib: [
+                    'Designed the 4-layer evaluation board in Cadence Allegro, including a dedicated switch-node layout for minimal loop area',
+                    'Performed 3D parasitic extraction in Clarity 3D to quantify stray inductance on the high-current switching path',
+                    'Iterated stack-up and via placement to reduce EMI coupling and improve power integrity',
+                    'Documented test results against automotive EMC pre-compliance targets'
+                ],
+                specs: {
+                    'Layers': '4-Layer',
+                    'Tool': 'Cadence Allegro / Clarity 3D',
+                    'Channels': '1',
+                    'Domain': 'Automotive power supply',
+                    'Status': 'Validated'
+                }
+            },
+            {
+                id: 'pmic-eval',
+                title: 'PMIC Evaluation Board',
+                thumb: 'https://static.electronicsweekly.com/wp-content/uploads/2025/08/28101128/Rutronik-Nordic-pmic-dev-board.webp',
+                summary: 'Automotive PMIC evaluation platform featuring buck converter, mini slammer, and I²C interface for power solution testing.',
+                date: 'Sept – Dec 2024',
+                tool: 'Cadence Allegro',
+                layers: '6-Layer PCB',
+                overview: 'This evaluation platform was built to characterize a new automotive power-management IC (PMIC) across its buck converter, load-dump ("mini slammer") protection, and I²C configuration interface, giving the systems team a reliable bench setup for qualifying the device ahead of design-in.',
+                contrib: [
+                    'Laid out the 4-layer evaluation board in Cadence Allegro with separated analog, digital, and power domains while considering layout techniques for fine-pitched BGA IC',
+                    'Generated and reviewed Gerber files to ensure manufacturability and compliance with PCB fabrication standards.',
+                    'Created and maintained CAD libraries for schematic symbols and PCB footprints.',
+                    'Designed and optimized PCB layouts considering signal integrity, thermal management, and manufacturability.'
+                ],
+                specs: {
+                    'Layers': '6-Layer',
+                    'Tool': 'Cadence Allegro',
+                    'Interface': 'I²C',
+                    'Protection': 'Mini slammer (load dump)',
+                    'Status': 'Evaluation complete'
+                }
+            },
+            {
+                id: 'experimentboard',
+                title: 'OpAmp EDS Experiment Board',
+                thumb: 'https://www.facebook.com/b12df3ab-a6f1-4c31-b275-bc84bb308768T',
+                summary: 'Automotive PMIC evaluation platform featuring buck converter, mini slammer, and I²C interface for power solution testing.',
+                date: 'Feb – April 2025',
+                tool: 'EAGLE Cadsoft',
+                layers: '14-Layer PCB',
+                overview: 'Is desgined with controlled impedance PCB routing and optimized ground referencing to ensure signal integrity, reduce noise and reflections, and provide accurate characterization of op-amps circuits across a wide range of frequencies. This design approach improves measurement reliability and overall analog system performance',
+                contrib: [
+                    'Laid out the 14-layer evaluation board in EAGLE Cadsoft with considerations for controlled impedance signal pairs',
+                    'Generated and reviewed Gerber files to ensure manufacturability and compliance with PCB fabrication standards.',
+                    'Created and maintained CAD libraries for schematic symbols and PCB footprints.',
+                    'Designed and optimized PCB layouts considering signal integrity, thermal management, and manufacturability.'
+                ],
+                specs: {
+                    'Layers': '14-Layer',
+                    'Tool': 'EAGLE Cadsoft',
+                    'Specs': 'Impedance-controlled',
+                    'Status': 'Deployed'
+                }
+            },
+            {
+                id: 'iot-water-meter',
+                title: 'Smart IoT Water Meter',
+                thumb: 'https://www.upwork.com/att/download/portfolio/persons/uid/1588545596225884160/profile/projects/files/eb5da53f-9b1a-4ea7-83a6-29ebeebb87d3',
+                summary: 'Dual PCB design with ESP32-based IoT module. AC-DC power supply with isolation and IoT board with Wi-Fi & Bluetooth connectivity for smart water metering.',
+                date: 'Feb – May 2025',
+                tool: 'EAGLE Cadsoft',
+                layers: '2-Layer PCB',
+                overview: 'The purpose of this project is to develop an intelligent water refilling station meter designed specifically for use in markets and retail environments which aims to: accurately measure and control water dispensed during refilling transactions, automatically calculate the required water level based on the container size and capacity, ensuring customers receive precise quantities every time, and enhance operational efficiency and transparency for water vendors by providing real-time usage data and inventory insights.',
+                contrib: [
+                    'Architected the dual-board partition between the isolated power supply and the low-voltage IoT logic board',
+                    'Designed the AC-DC power stage with reinforced isolation and appropriate creepage/clearance for mains safety',
+                    'Laid out the ESP32 IoT board including RF-aware antenna keep-out zones for Wi-Fi and Bluetooth',
+                    'Executed Design Rule Checks (DRC), Electrical Rule Checks (ERC), and automated QA to ensure schematic and layout integrity'
+
+                ],
+                specs: {
+                    'Layers': '2-Layer',
+                    'Tool': 'EAGLE Cadsoft',
+                    'MCU': 'ESP32',
+                    'Connectivity': 'Wi-Fi & Bluetooth',
+                    'Isolation': 'Reinforced, mains-rated',
+                    'Status': 'Deployed'
+                }
+            }
+        ];
+
+        function renderProjectList() {
+            const list = document.getElementById('projectList');
+            list.innerHTML = projects.map(p => `
+    <div class="project-row">
+      <div class="project-thumb"><img src="${p.thumb}" alt="${p.title}"></div>
+      <div class="project-info">
+        <h3>${p.title}</h3>
+        <p>${p.summary}</p>
+      </div>
+      <div class="project-meta">
+        <span>&#128197; ${p.date}</span>
+        <span>&#128295; ${p.tool}</span>
+        <span>&#128190; ${p.layers}</span>
+      </div>
+      <button class="view-btn" onclick="showDetail('${p.id}')">View Details &#8594;</button>
+    </div>
+  `).join('');
+        }
+
+        function showDetail(id) {
+            const p = projects.find(x => x.id === id);
+            if (!p) return;
+            document.getElementById('homeView').style.display = 'none';
+            document.getElementById('detailView').style.display = 'block';
+            document.getElementById('d-img').src = p.thumb.replace('w=400', 'w=900');
+            document.getElementById('d-img').alt = p.title;
+            document.getElementById('d-title').textContent = p.title;
+            document.getElementById('d-tags').innerHTML = `<span class="tag">${p.date}</span><span class="tag">${p.tool}</span><span class="tag">${p.layers}</span>`;
+            document.getElementById('d-overview').textContent = p.overview;
+            document.getElementById('d-contrib').innerHTML = p.contrib.map(c => `<li>${c}</li>`).join('');
+            document.getElementById('d-specs').innerHTML = '<h3>Specifications</h3>' + Object.entries(p.specs).map(([k, v]) => `
+    <div class="spec-row"><span class="k">${k}</span><span class="v">${v}</span></div>
+  `).join('');
+            window.scrollTo({
+                top: 0,
+                behavior: 'instant'
+            });
+            history.pushState({
+                view: 'detail',
+                id
+            }, '', '#project=' + id);
+        }
+
+        function showHome() {
+            document.getElementById('homeView').style.display = 'block';
+            document.getElementById('detailView').style.display = 'none';
+            window.scrollTo({
+                top: 0,
+                behavior: 'instant'
+            });
+            if (location.hash.startsWith('#project=')) {
+                history.pushState({
+                    view: 'home'
+                }, '', '#home');
+            }
+        }
+
+        window.addEventListener('popstate', (e) => {
+            if (e.state && e.state.view === 'detail') {
+                showDetail(e.state.id);
+            } else {
+                showHome();
+            }
+        });
+
+        // init
+        renderProjectList();
+        if (location.hash.startsWith('#project=')) {
+            showDetail(location.hash.split('=')[1]);
+        }
+    </script>
+
+</body>
+
+</html>
